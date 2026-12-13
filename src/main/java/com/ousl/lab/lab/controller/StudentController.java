@@ -1,3 +1,4 @@
+
 package com.ousl.lab.lab.controller;
 
 import com.ousl.lab.lab.dto.StudentDTO;
@@ -39,10 +40,10 @@ public class StudentController {
 
         Student student = new Student();
 
-        student.setRegistrationNumber(studentDTO.getRegistrationNumber());
-        student.setFullName(studentDTO.getFullName());
-        student.setEmail(studentDTO.getEmail());
-        student.setProgramme(studentDTO.getProgramme());
+        student.setRegistrationNumber(studentDTO.registrationNumber());
+        student.setFullName(studentDTO.fullName());
+        student.setEmail(studentDTO.email());
+        student.setProgramme(studentDTO.programme());
 
         return repository.save(student);
     }
@@ -55,10 +56,10 @@ public class StudentController {
 
         return repository.findById(id).map(existing -> {
 
-            existing.setRegistrationNumber(studentDTO.getRegistrationNumber());
-            existing.setFullName(studentDTO.getFullName());
-            existing.setEmail(studentDTO.getEmail());
-            existing.setProgramme(studentDTO.getProgramme());
+            existing.setRegistrationNumber(studentDTO.registrationNumber());
+            existing.setFullName(studentDTO.fullName());
+            existing.setEmail(studentDTO.email());
+            existing.setProgramme(studentDTO.programme());
 
             return ResponseEntity.ok(repository.save(existing));
 

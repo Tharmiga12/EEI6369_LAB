@@ -30,15 +30,16 @@ class LabApplicationTests {
 
         student = new Student();
         student.setRegistrationNumber("STU001");
-        student.setFullName("Sample Student");
-        student.setEmail("student@example.com");
-        student.setProgramme("Software Engineering");
+        student.setFullName("Sara");
+        student.setEmail("sara@gmail.com");
+        student.setProgramme("BSE");
 
-        studentDTO = new StudentDTO();
-        studentDTO.setRegistrationNumber("STU001");
-        studentDTO.setFullName("Sample Student");
-        studentDTO.setEmail("student@example.com");
-        studentDTO.setProgramme("Software Engineering");
+        studentDTO = new StudentDTO(
+                "STU001",
+                "Sara",
+                "sara@gmail.com",
+                "BSE"
+        );
     }
 
     @Test
@@ -49,9 +50,9 @@ class LabApplicationTests {
         Student result = controller.addStudent(studentDTO);
 
         assertEquals("STU001", result.getRegistrationNumber());
-        assertEquals("Sample Student", result.getFullName());
-        assertEquals("student@example.com", result.getEmail());
-        assertEquals("Software Engineering", result.getProgramme());
+        assertEquals("Sara", result.getFullName());
+        assertEquals("sara@gmail.com", result.getEmail());
+        assertEquals("BSE", result.getProgramme());
 
         verify(repository).save(any(Student.class));
     }
@@ -63,7 +64,7 @@ class LabApplicationTests {
         List<Student> result = controller.getStudents();
 
         assertEquals(1, result.size());
-        assertEquals("Sample Student", result.get(0).getFullName());
+        assertEquals("Sara", result.get(0).getFullName());
     }
 
     @Test
@@ -79,11 +80,12 @@ class LabApplicationTests {
 
     @Test
     void testUpdateStudent() {
-        StudentDTO updatedStudent = new StudentDTO();
-        updatedStudent.setRegistrationNumber("STU001");
-        updatedStudent.setFullName("Updated Student");
-        updatedStudent.setEmail("updated@example.com");
-        updatedStudent.setProgramme("Computer Science");
+        StudentDTO updatedStudent = new StudentDTO(
+                "STU001",
+                "Updated Student",
+                "updated@example.com",
+                "Computer Science"
+        );
 
         when(repository.findById(1L))
                 .thenReturn(Optional.of(student));
